@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+	<class>LoginWindow</class>
+	<widget class="QMainWindow" name="LoginWindow">
+		<property name="geometry">
+			<rect>
+				<x>0</x>
+				<y>0</y>
+				<width>400</width>
+				<height>500</height>
+			</rect>
+		</property>
+		<property name="windowTitle">
+			<string>Вход в систему</string>
+		</property>
+		<widget class="QWidget" name="centralwidget">
+			<layout class="QVBoxLayout" name="verticalLayout">
+				<item>
+					<widget class="QStackedWidget" name="stackedWidget">
+						<property name="currentIndex">
+							<number>0</number>
+						</property>
+						<widget class="QWidget" name="loginPage">
+							<layout class="QVBoxLayout" name="verticalLayout_2">
+								<item>
+									<spacer name="verticalSpacer">
+										<property name="orientation">
+											<enum>Qt::Vertical</enum>
+										</property>
+										<property name="sizeHint" stdset="0">
+											<size>
+												<width>20</width>
+												<height>40</height>
+											</size>
+										</property>
+									</spacer>
+								</item>
+								<item>
+									<widget class="QGroupBox" name="loginGroupBox">
+										<property name="title">
+											<string>Вход в систему</string>
+										</property>
+										<layout class="QFormLayout" name="formLayout">
+											<item row="0" column="0">
+												<widget class="QLabel" name="label">
+													<property name="text">
+														<string>Email:</string>
+													</property>
+												</widget>
+											</item>
+											<item row="0" column="1">
+												<widget class="QLineEdit" name="loginEmailEdit">
+													<property name="placeholderText">
+														<string>example@mail.com</string>
+													</property>
+												</widget>
+											</item>
+											<item row="1" column="0">
+												<widget class="QLabel" name="label_2">
+													<property name="text">
+														<string>Пароль:</string>
+													</property>
+												</widget>
+											</item>
+											<item row="1" column="1">
+												<widget class="QLineEdit" name="loginPasswordEdit">
+													<property name="echoMode">
+														<enum>QLineEdit::Password</enum>
+													</property>
+												</widget>
+											</item>
+											<item row="2" column="0" colspan="2">
+												<layout class="QHBoxLayout" name="horizontalLayout">
+													<item>
+														<widget class="QPushButton" name="loginButton">
+															<property name="text">
+																<string>Войти</string>
+															</property>
+														</widget>
+													</item>
+													<item>
+														<spacer name="horizontalSpacer">
+															<property name="orientation">
+																<enum>Qt::Horizontal</enum>
+															</property>
+															<property name="sizeHint" stdset="0">
+																<size>
+																	<width>40</width>
+																	<height>20</height>
+																</size>
+															</property>
+														</spacer>
+													</item>
+													<item>
+														<widget class="QPushButton" name="showRegisterButton">
+															<property name="text">
+																<string>Регистрация</string>
+															</property>
+														</widget>
+													</item>
+												</layout>
+											</item>
+										</layout>
+									</widget>
+								</item>
+								<item>
+									<spacer name="verticalSpacer_2">
+										<property name="orientation">
+											<enum>Qt::Vertical</enum>
+										</property>
+										<property name="sizeHint" stdset="0">
+											<size>
+												<width>20</width>
+												<height>40</height>
+											</size>
+										</property>
+									</spacer>
+								</item>
+							</layout>
+						</widget>
+						<widget class="QWidget" name="registerPage">
+							<layout class="QVBoxLayout" name="verticalLayout_3">
+								<item>
+									<spacer name="verticalSpacer_3">
+										<property name="orientation">
+											<enum>Qt::Vertical</enum>
+										</property>
+										<property name="sizeHint" stdset="0">
+											<size>
+												<width>20</width>
+												<height>40</height>
+											</size>
+										</property>
+									</spacer>
+								</item>
+								<item>
+									<widget class="QGroupBox" name="registerGroupBox">
+										<property name="title">
+											<string>Регистрация</string>
+										</property>
+										<layout class="QFormLayout" name="formLayout_2">
+											<item row="0" column="0">
+												<widget class="QLabel" name="label_3">
+													<property name="text">
+														<string>Email:</string>
+													</property>
+												</widget>
+											</item>
+											<item row="0" column="1">
+												<widget class="QLineEdit" name="registerEmailEdit">
+													<property name="placeholderText">
+														<string>example@mail.com</string>
+													</property>
+												</widget>
+											</item>
+											<item row="1" column="0">
+												<widget class="QLabel" name="label_4">
+													<property name="text">
+														<string>Пароль:</string>
+													</property>
+												</widget>
+											</item>
+											<item row="1" column="1">
+												<widget class="QLineEdit" name="registerPasswordEdit">
+													<property name="echoMode">
+														<enum>QLineEdit::Password</enum>
+													</property>
+												</widget>
+											</item>
+											<item row="2" column="0">
+												<widget class="QLabel" name="label_5">
+													<property name="text">
+														<string>Подтверждение:</string>
+													</property>
+												</widget>
+											</item>
+											<item row="2" column="1">
+												<widget class="QLineEdit" name="registerConfirmPasswordEdit">
+													<property name="echoMode">
+														<enum>QLineEdit::Password</enum>
+													</property>
+												</widget>
+											</item>
+											<item row="3" column="0">
+												<widget class="QLabel" name="label_6">
+													<property name="text">
+														<string>Имя:</string>
+													</property>
+												</widget>
+											</item>
+											<item row="3" column="1">
+												<widget class="QLineEdit" name="registerFirstNameEdit"/>
+											</item>
+											<item row="4" column="0">
+												<widget class="QLabel" name="label_7">
+													<property name="text">
+														<string>Фамилия:</string>
+													</property>
+												</widget>
+											</item>
+											<item row="4" column="1">
+												<widget class="QLineEdit" name="registerLastNameEdit"/>
+											</item>
+											<item row="5" column="0">
+												<widget class="QLabel" name="label_8">
+													<property name="text">
+														<string>Телефон:</string>
+													</property>
+												</widget>
+											</item>
+											<item row="5" column="1">
+												<widget class="QLineEdit" name="registerPhoneEdit">
+													<property name="placeholderText">
+														<string>+7 (XXX) XXX-XX-XX</string>
+													</property>
+												</widget>
+											</item>
+											<item row="6" column="0" colspan="2">
+												<layout class="QHBoxLayout" name="horizontalLayout_2">
+													<item>
+														<widget class="QPushButton" name="registerButton">
+															<property name="text">
+																<string>Зарегистрироваться</string>
+															</property>
+														</widget>
+													</item>
+													<item>
+														<spacer name="horizontalSpacer_2">
+															<property name="orientation">
+																<enum>Qt::Horizontal</enum>
+															</property>
+															<property name="sizeHint" stdset="0">
+																<size>
+																	<width>40</width>
+																	<height>20</height>
+																</size>
+															</property>
+														</spacer>
+													</item>
+													<item>
+														<widget class="QPushButton" name="showLoginButton">
+															<property name="text">
+																<string>Назад</string>
+															</property>
+														</widget>
+													</item>
+												</layout>
+											</item>
+										</layout>
+									</widget>
+								</item>
+								<item>
+									<spacer name="verticalSpacer_4">
+										<property name="orientation">
+											<enum>Qt::Vertical</enum>
+										</property>
+										<property name="sizeHint" stdset="0">
+											<size>
+												<width>20</width>
+												<height>40</height>
+											</size>
+										</property>
+									</spacer>
+								</item>
+							</layout>
+						</widget>
+					</widget>
+				</item>
+			</layout>
+		</widget>
+	</widget>
+	<resources/>
+	<connections/>
+</ui>

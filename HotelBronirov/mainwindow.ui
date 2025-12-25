@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+	<class>MainWindow</class>
+	<widget class="QMainWindow" name="MainWindow">
+		<property name="geometry">
+			<rect>
+				<x>0</x>
+				<y>0</y>
+				<width>1100</width>
+				<height>650</height>
+			</rect>
+		</property>
+		<property name="windowTitle">
+			<string>Бронирование отелей</string>
+		</property>
+		<widget class="QWidget" name="centralwidget">
+			<layout class="QVBoxLayout" name="verticalLayout">
+				<item>
+					<widget class="QTabWidget" name="tabWidget">
+						<property name="currentIndex">
+							<number>0</number>
+						</property>
+						<property name="styleSheet">
+							<string notr="true">color: black;</string>
+						</property>
+						<widget class="QWidget" name="searchTab">
+							<attribute name="title">
+								<string>Поиск номеров</string>
+							</attribute>
+							<layout class="QHBoxLayout" name="horizontalLayout">
+								<item>
+									<widget class="QGroupBox" name="searchGroupBox">
+										<property name="title">
+											<string>Параметры поиска</string>
+										</property>
+										<property name="styleSheet">
+											<string notr="true">color: black;</string>
+										</property>
+										<layout class="QFormLayout" name="formLayout">
+											<item row="0" column="0">
+												<widget class="QLabel" name="label">
+													<property name="text">
+														<string>Дата заезда:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="0" column="1">
+												<widget class="QDateEdit" name="checkInDateEdit">
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="1" column="0">
+												<widget class="QLabel" name="label_2">
+													<property name="text">
+														<string>Дата выезда:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="1" column="1">
+												<widget class="QDateEdit" name="checkOutDateEdit">
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="2" column="0">
+												<widget class="QLabel" name="label_3">
+													<property name="text">
+														<string>Количество гостей:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="2" column="1">
+												<widget class="QSpinBox" name="guestsSpinBox">
+													<property name="minimum">
+														<number>1</number>
+													</property>
+													<property name="maximum">
+														<number>6</number>
+													</property>
+													<property name="value">
+														<number>2</number>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="3" column="0">
+												<widget class="QLabel" name="label_4">
+													<property name="text">
+														<string>Макс. цена:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="3" column="1">
+												<widget class="QSpinBox" name="maxPriceSpinBox">
+													<property name="suffix">
+														<string> руб.</string>
+													</property>
+													<property name="maximum">
+														<number>50000</number>
+													</property>
+													<property name="value">
+														<number>10000</number>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="4" column="0" colspan="2">
+												<layout class="QHBoxLayout" name="horizontalLayout_4">
+													<item>
+														<widget class="QPushButton" name="searchRoomsButton">
+															<property name="text">
+																<string>Найти номера</string>
+															</property>
+														</widget>
+													</item>
+													<item>
+														<spacer name="horizontalSpacer_4">
+															<property name="orientation">
+																<enum>Qt::Horizontal</enum>
+															</property>
+															<property name="sizeHint" stdset="0">
+																<size>
+																	<width>40</width>
+																	<height>20</height>
+																</size>
+															</property>
+														</spacer>
+													</item>
+												</layout>
+											</item>
+										</layout>
+									</widget>
+								</item>
+								<item>
+									<widget class="QGroupBox" name="roomsGroupBox">
+										<property name="title">
+											<string>Доступные номера</string>
+										</property>
+										<property name="styleSheet">
+											<string notr="true">color: black;</string>
+										</property>
+										<layout class="QVBoxLayout" name="verticalLayout_2">
+											<item>
+												<widget class="QTableView" name="roomsTableView">
+													<property name="selectionMode">
+														<enum>QAbstractItemView::SingleSelection</enum>
+													</property>
+													<property name="selectionBehavior">
+														<enum>QAbstractItemView::SelectRows</enum>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+										</layout>
+									</widget>
+								</item>
+							</layout>
+						</widget>
+						<widget class="QWidget" name="bookingTab">
+							<attribute name="title">
+								<string>Бронирование</string>
+							</attribute>
+							<layout class="QGridLayout" name="gridLayout">
+								<item row="0" column="0" colspan="2">
+									<widget class="QLabel" name="selectedRoomLabel">
+										<property name="text">
+											<string>Выберите номер на вкладке "Поиск"</string>
+										</property>
+										<property name="alignment">
+											<set>Qt::AlignCenter</set>
+										</property>
+										<property name="styleSheet">
+											<string notr="true">
+												color: black;
+												padding: 8px;
+												border: 1px solid #4a86e8;
+												border-radius: 4px;
+												background-color: #e8f4fd;
+											</string>
+										</property>
+									</widget>
+								</item>
+								<item row="1" column="0">
+									<widget class="QGroupBox" name="clientGroupBox">
+										<property name="title">
+											<string>Данные клиента</string>
+										</property>
+										<property name="styleSheet">
+											<string notr="true">color: black;</string>
+										</property>
+										<layout class="QFormLayout" name="formLayout_2">
+											<item row="0" column="0">
+												<widget class="QLabel" name="label_5">
+													<property name="text">
+														<string>Email:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="0" column="1">
+												<widget class="QLineEdit" name="clientEmailEdit">
+													<property name="placeholderText">
+														<string>example@mail.com</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="1" column="0">
+												<widget class="QLabel" name="label_6">
+													<property name="text">
+														<string>Имя:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="1" column="1">
+												<widget class="QLineEdit" name="firstNameEdit">
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="2" column="0">
+												<widget class="QLabel" name="label_7">
+													<property name="text">
+														<string>Фамилия:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="2" column="1">
+												<widget class="QLineEdit" name="lastNameEdit">
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="3" column="0">
+												<widget class="QLabel" name="label_8">
+													<property name="text">
+														<string>Телефон:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item row="3" column="1">
+												<widget class="QLineEdit" name="phoneEdit">
+													<property name="placeholderText">
+														<string>+7 (XXX) XXX-XX-XX</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+										</layout>
+									</widget>
+								</item>
+								<item row="1" column="1">
+									<layout class="QVBoxLayout" name="verticalLayout_3">
+										<item>
+											<widget class="QGroupBox" name="amenitiesGroupBox">
+												<property name="title">
+													<string>Удобства номера</string>
+												</property>
+												<property name="styleSheet">
+													<string notr="true">color: black;</string>
+												</property>
+												<layout class="QVBoxLayout" name="verticalLayout_6">
+													<item>
+														<widget class="QTextEdit" name="amenitiesTextEdit">
+															<property name="readOnly">
+																<bool>true</bool>
+															</property>
+															<property name="maximumHeight">
+																<number>150</number>
+															</property>
+															<property name="styleSheet">
+																<string notr="true">color: black;</string>
+															</property>
+														</widget>
+													</item>
+												</layout>
+											</widget>
+										</item>
+										<item>
+											<widget class="QPushButton" name="bookRoomButton">
+												<property name="text">
+													<string>Забронировать</string>
+												</property>
+												<property name="minimumHeight">
+													<number>40</number>
+												</property>
+											</widget>
+										</item>
+									</layout>
+								</item>
+							</layout>
+						</widget>
+						<widget class="QWidget" name="bookingsTab">
+							<attribute name="title">
+								<string>Мои бронирования</string>
+							</attribute>
+							<layout class="QVBoxLayout" name="verticalLayout_4">
+								<item>
+									<widget class="QGroupBox" name="searchBookingsGroupBox">
+										<property name="title">
+											<string>Поиск бронирований</string>
+										</property>
+										<property name="styleSheet">
+											<string notr="true">color: black;</string>
+										</property>
+										<layout class="QHBoxLayout" name="horizontalLayout_2">
+											<item>
+												<widget class="QLabel" name="label_10">
+													<property name="text">
+														<string>Email клиента:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item>
+												<widget class="QLineEdit" name="bookingEmailEdit">
+													<property name="placeholderText">
+														<string>Введите email для поиска</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item>
+												<widget class="QPushButton" name="viewBookingsButton">
+													<property name="text">
+														<string>Найти</string>
+													</property>
+												</widget>
+											</item>
+											<item>
+												<spacer name="horizontalSpacer">
+													<property name="orientation">
+														<enum>Qt::Horizontal</enum>
+													</property>
+													<property name="sizeHint" stdset="0">
+														<size>
+															<width>40</width>
+															<height>20</height>
+														</size>
+													</property>
+												</spacer>
+											</item>
+											<item>
+												<widget class="QPushButton" name="cancelBookingButton">
+													<property name="text">
+														<string>Отменить выбранное</string>
+													</property>
+												</widget>
+											</item>
+										</layout>
+									</widget>
+								</item>
+								<item>
+									<widget class="QTableView" name="bookingsTableView">
+										<property name="styleSheet">
+											<string notr="true">color: black;</string>
+										</property>
+									</widget>
+								</item>
+							</layout>
+						</widget>
+						<widget class="QWidget" name="hotelsTab">
+							<attribute name="title">
+								<string>Отели</string>
+							</attribute>
+							<layout class="QVBoxLayout" name="verticalLayout_5">
+								<item>
+									<widget class="QGroupBox" name="filterGroupBox">
+										<property name="title">
+											<string>Фильтры</string>
+										</property>
+										<property name="styleSheet">
+											<string notr="true">color: black;</string>
+										</property>
+										<layout class="QHBoxLayout" name="horizontalLayout_3">
+											<item>
+												<widget class="QLabel" name="label_11">
+													<property name="text">
+														<string>Город:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item>
+												<widget class="QComboBox" name="cityComboBox">
+													<property name="styleSheet">
+														<string notr="true">
+															QComboBox { color: black; }
+															QComboBox QAbstractItemView { color: black; }
+														</string>
+													</property>
+												</widget>
+											</item>
+											<item>
+												<spacer name="horizontalSpacer_2">
+													<property name="orientation">
+														<enum>Qt::Horizontal</enum>
+													</property>
+													<property name="sizeHint" stdset="0">
+														<size>
+															<width>40</width>
+															<height>20</height>
+														</size>
+													</property>
+												</spacer>
+											</item>
+											<item>
+												<widget class="QLabel" name="label_12">
+													<property name="text">
+														<string>Звезды:</string>
+													</property>
+													<property name="styleSheet">
+														<string notr="true">color: black;</string>
+													</property>
+												</widget>
+											</item>
+											<item>
+												<widget class="QComboBox" name="starsComboBox">
+													<property name="styleSheet">
+														<string notr="true">
+															QComboBox { color: black; }
+															QComboBox QAbstractItemView { color: black; }
+														</string>
+													</property>
+												</widget>
+											</item>
+											<item>
+												<spacer name="horizontalSpacer_3">
+													<property name="orientation">
+														<enum>Qt::Horizontal</enum>
+													</property>
+													<property name="sizeHint" stdset="0">
+														<size>
+															<width>40</width>
+															<height>20</height>
+														</size>
+													</property>
+												</spacer>
+											</item>
+											<item>
+												<widget class="QPushButton" name="searchHotelsButton">
+													<property name="text">
+														<string>Обновить</string>
+													</property>
+												</widget>
+											</item>
+										</layout>
+									</widget>
+								</item>
+								<item>
+									<widget class="QTableView" name="hotelsTableView">
+										<property name="styleSheet">
+											<string notr="true">color: black;</string>
+										</property>
+									</widget>
+								</item>
+							</layout>
+						</widget>
+					</widget>
+				</item>
+			</layout>
+		</widget>
+		<widget class="QStatusBar" name="statusbar">
+			<property name="styleSheet">
+				<string notr="true">color: black;</string>
+			</property>
+		</widget>
+	</widget>
+	<resources/>
+	<connections/>
+</ui>
